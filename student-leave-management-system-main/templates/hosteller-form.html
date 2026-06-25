@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hosteller Gate Pass</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body style="background: linear-gradient(135deg, #1e3c72, #2a5298); min-height: 100vh; padding: 40px 20px;">
+
+<div class="dashboard-container">
+    <a href="/student-dashboard" class="back-btn">← Back to Dashboard</a>
+    
+    <div class="form-container">
+        <h2>Hosteller Gate Pass</h2>
+        <form method="POST" action="/submit-gatepass">
+            <input type="hidden" name="type" value="Hosteller">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Student Name *</label>
+                    <input type="text" name="student_name" value="{{ session.get('name', '') }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Roll Number *</label>
+                    <input type="text" name="roll_number" value="{{ session.get('roll_number', '') }}" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Department *</label>
+                    <select name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="CSE" {% if session.get('department') == 'CSE' %}selected{% endif %}>Computer Science Engineering</option>
+                        <option value="IT" {% if session.get('department') == 'IT' %}selected{% endif %}>Information Technology</option>
+                        <option value="EEE" {% if session.get('department') == 'EEE' %}selected{% endif %}>Electrical and Electronics Engineering</option>
+                        <option value="ECE" {% if session.get('department') == 'ECE' %}selected{% endif %}>Electronics and Communication Engineering</option>
+                        <option value="MECH" {% if session.get('department') == 'MECH' %}selected{% endif %}>Mechanical Engineering</option>
+                        <option value="EI" {% if session.get('department') == 'EI' %}selected{% endif %}>Electronics & Instrumentation</option>
+                        <option value="CYBER" {% if session.get('department') == 'CYBER' %}selected{% endif %}>Cyber Security</option>
+                        <option value="AUTO" {% if session.get('department') == 'AUTO' %}selected{% endif %}>Automobile Engineering</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Year/Class *</label>
+                    <input type="text" name="year_class" value="2nd Year" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Section *</label>
+                    <select name="section" required>
+                        <option value="">Select Section</option>
+                        <option value="A" {% if session.get('section') == 'A' %}selected{% endif %}>Section A</option>
+                        <option value="B" {% if session.get('section') == 'B' %}selected{% endif %}>Section B</option>
+                        <option value="C" {% if session.get('section') == 'C' %}selected{% endif %}>Section C</option>
+                        <option value="D" {% if session.get('section') == 'D' %}selected{% endif %}>Section D</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Faculty Advisor *</label>
+                    <select name="faculty_id" required>
+                        <option value="">Select Faculty Advisor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>HOD *</label>
+                    <select name="hod_id" required>
+                        <option value="">Select HOD</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Hostel Block/Room Number *</label>
+                    <input type="text" name="hostel_block" required>
+                </div>
+                <div class="form-group">
+                    <label>Select Warden *</label>
+                    <select name="warden_name" required>
+                        <option value="">Select Warden</option>
+                        {% for warden in wardens %}
+                        <option value="{{ warden['warden_name'] }}">{{ warden['warden_name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Reason for Outing *</label>
+                <textarea name="reason" required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Outing Date *</label>
+                    <input type="date" name="out_date" required>
+                </div>
+                <div class="form-group">
+                    <label>Outing Time *</label>
+                    <input type="time" name="out_time" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Return Date *</label>
+                    <input type="date" name="return_date" required>
+                </div>
+                <div class="form-group">
+                    <label>Return Time *</label>
+                    <input type="time" name="return_time" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Parent Contact Number *</label>
+                <input type="tel" name="parent_contact" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Gate Pass</button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+{% extends 'base.html' %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h3 class="mb-4">Leave Letter Form</h3>
+        <form method="post">
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Student Name</label>
+              <input name="student_name" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Roll Number</label>
+              <input name="roll_number" class="form-control" required />
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label">Department</label>
+              <input name="department" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Year/Class</label>
+              <input name="year_class" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Section</label>
+              <input name="section" class="form-control" required />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Reason for Leave</label>
+            <textarea
+              name="reason"
+              class="form-control"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label">Leave Start Date</label>
+              <input
+                name="start_date"
+                type="date"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Leave End Date</label>
+              <input
+                name="end_date"
+                type="date"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Total Number of Days</label>
+              <input
+                name="days"
+                type="number"
+                min="1"
+                class="form-control"
+                required
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Parent Contact Number</label>
+            <input name="parent_contact" class="form-control" required />
+          </div>
+          <button class="btn btn-primary">Submit Leave Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

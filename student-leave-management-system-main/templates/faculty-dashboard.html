@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body style="background: linear-gradient(135deg, #1e3c72, #2a5298);">
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <div class="dashboard-title">Faculty Dashboard</div>
+        <div class="user-info">
+            <div class="profile-avatar">{{ name[0].upper() }}</div>
+            <div class="user-details">
+                <div class="user-name">{{ name }}</div>
+                <div class="user-role">Faculty Advisor</div>
+            </div>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <!-- LEAVE REQUESTS -->
+    <div class="cards-section">
+        <div class="section-title">Leave Requests Pending Approval</div>
+
+        {% if leave_requests %}
+        <div style="display: grid; gap: 15px;">
+            {% for leave in leave_requests %}
+            <div class="request-card">
+                <div class="request-header">
+                    <div class="request-title">Leave Request #{{ leave['id'] }} - {{ leave['student_name'] }}</div>
+                    <span class="status-badge status-pending">{{ leave['status'] }}</span>
+                </div>
+                <div class="request-details">
+                    <p><strong>Roll Number:</strong> {{ leave['roll_number'] }}</p>
+                    <p><strong>Department:</strong> {{ leave['department'] }}</p>
+                    <p><strong>Period:</strong> {{ leave['from_date'] }} to {{ leave['to_date'] }}</p>
+                    <p><strong>Reason:</strong> {{ leave['reason'] }}</p>
+                    <p><strong>Parent Contact:</strong> {{ leave['parent_contact'] }}</p>
+                </div>
+                <div class="request-actions">
+                    <a href="/faculty-approve/{{ leave['id'] }}/leave" class="btn btn-approve">✓ Approve</a>
+                    <button type="button" onclick="rejectRequest({{ leave['id'] }}, 'leave', 'faculty')" class="btn btn-reject">✗ Reject</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No Pending Leave Requests</h3>
+            <p>All leave requests have been processed.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- GATE PASS REQUESTS -->
+    <div class="cards-section">
+        <div class="section-title">Gate Pass Requests Pending Approval</div>
+
+        {% if gate_requests %}
+        <div style="display: grid; gap: 15px;">
+            {% for gate in gate_requests %}
+            <div class="request-card">
+                <div class="request-header">
+                    <div class="request-title">{{ gate['type'] }} Gate Pass #{{ gate['id'] }} - {{ gate['student_name'] }}</div>
+                    <span class="status-badge status-pending">{{ gate['status'] }}</span>
+                </div>
+                <div class="request-details">
+                    <p><strong>Roll Number:</strong> {{ gate['roll_number'] }}</p>
+                    <p><strong>Department:</strong> {{ gate['department'] }}</p>
+                    <p><strong>Time:</strong> {{ gate['out_time'] }} to {{ gate['return_time'] }}</p>
+                    <p><strong>Reason:</strong> {{ gate['reason'] }}</p>
+                    <p><strong>Parent Contact:</strong> {{ gate['parent_contact'] }}</p>
+                </div>
+                <div class="request-actions">
+                    <a href="/faculty-approve/{{ gate['id'] }}/gate" class="btn btn-approve">✓ Approve</a>
+                    <button type="button" onclick="rejectRequest({{ gate['id'] }}, 'gate', 'faculty')" class="btn btn-reject">✗ Reject</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No Pending Gate Pass Requests</h3>
+            <p>All gate pass requests have been processed.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

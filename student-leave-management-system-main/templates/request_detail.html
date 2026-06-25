@@ -1,0 +1,55 @@
+{% extends 'base.html' %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h3 class="mb-3">Request Details</h3>
+        {% if request_type == 'leave' %}
+        <p><strong>Type:</strong> Leave Letter</p>
+        <p><strong>Student:</strong> {{ record.student_name }}</p>
+        <p><strong>Roll Number:</strong> {{ record.roll_number }}</p>
+        <p><strong>Department:</strong> {{ record.department }}</p>
+        <p><strong>Year/Class:</strong> {{ record.year_class }}</p>
+        <p><strong>Section:</strong> {{ record.section }}</p>
+        <p><strong>Reason:</strong> {{ record.reason }}</p>
+        <p><strong>Leave Start:</strong> {{ record.start_date }}</p>
+        <p><strong>Leave End:</strong> {{ record.end_date }}</p>
+        <p><strong>Total Days:</strong> {{ record.days }}</p>
+        <p><strong>Status:</strong> {{ record.status }}</p>
+        <a
+          class="btn btn-outline-secondary"
+          href="{{ url_for('leave_pdf', request_id=record.id) }}"
+          >Download PDF</a
+        >
+        {% else %}
+        <p>
+          <strong>Type:</strong> {{ record.request_type.title() }} Scholar Gate
+          Pass
+        </p>
+        <p><strong>Student:</strong> {{ record.student_name }}</p>
+        <p><strong>Roll Number:</strong> {{ record.roll_number }}</p>
+        <p><strong>Department:</strong> {{ record.department }}</p>
+        <p><strong>Year/Class:</strong> {{ record.year_class }}</p>
+        <p><strong>Section:</strong> {{ record.section }}</p>
+        {% if record.hostel_room %}
+        <p><strong>Hostel Room:</strong> {{ record.hostel_room }}</p>
+        {% endif %}
+        <p><strong>Reason:</strong> {{ record.reason }}</p>
+        <p><strong>Exit Time:</strong> {{ record.exit_time }}</p>
+        <p><strong>Return Time:</strong> {{ record.return_time }}</p>
+        <p><strong>Status:</strong> {{ record.status }}</p>
+        <div class="mb-3">
+          <strong>QR Code</strong><br />
+          <img src="data:image/png;base64,{{ qr_data }}" alt="QR Code" />
+        </div>
+        <a
+          class="btn btn-outline-secondary"
+          href="{{ url_for('gate_pdf', request_id=record.id) }}"
+          >Download PDF</a
+        >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

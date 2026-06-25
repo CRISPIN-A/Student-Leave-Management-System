@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warden Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body style="background: linear-gradient(135deg, #1e3c72, #2a5298);">
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <div class="dashboard-title">Warden Dashboard</div>
+        <div class="user-info">
+            <div class="profile-avatar">{{ name[0].upper() }}</div>
+            <div class="user-details">
+                <div class="user-name">{{ name }}</div>
+                <div class="user-role">Hostel Warden</div>
+            </div>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <!-- HOSTELLER GATE PASS REQUESTS -->
+    <div class="cards-section">
+        <div class="section-title">Hosteller Gate Pass Requests Pending Warden Approval</div>
+
+        {% if hostel_requests %}
+        <div style="display: grid; gap: 15px;">
+            {% for gate in hostel_requests %}
+            <div class="request-card">
+                <div class="request-header">
+                    <div class="request-title">Hosteller Gate Pass #{{ gate['id'] }} - {{ gate['student_name'] }}</div>
+                    <span class="status-badge status-pending">{{ gate['status'] }}</span>
+                </div>
+                <div class="request-details">
+                    <p><strong>Roll Number:</strong> {{ gate['roll_number'] }}</p>
+                    <p><strong>Department:</strong> {{ gate['department'] }}</p>
+                    <p><strong>Year/Class:</strong> {{ gate['year_class'] }}</p>
+                    <p><strong>Out Time:</strong> {{ gate['out_time'] }}</p>
+                    <p><strong>Return Time:</strong> {{ gate['return_time'] }}</p>
+                    <p><strong>Reason:</strong> {{ gate['reason'] }}</p>
+                    <p><strong>Parent Contact:</strong> {{ gate['parent_contact'] }}</p>
+                </div>
+                <div class="request-actions">
+                    <a href="/warden-approve/{{ gate['id'] }}" class="btn btn-approve">✓ Approve</a>
+                    <button type="button" onclick="rejectRequest({{ gate['id'] }}, 'gate', 'warden')" class="btn btn-reject">✗ Reject</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No Pending Hosteller Gate Pass Requests</h3>
+            <p>All requests have been processed.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

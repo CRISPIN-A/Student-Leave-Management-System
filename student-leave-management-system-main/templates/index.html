@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>College Management System</title>
+
+  <link rel="stylesheet"
+  href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="left-section">
+
+      <h1>
+        Student Leave & Gate Pass Management
+      </h1>
+
+      <p>
+        Smart digital system for students,
+        faculty advisors, HODs and wardens.
+      </p>
+
+    </div>
+
+    <div class="right-section">
+
+      <h2>Login Portal</h2>
+
+      <!-- ROLE BUTTONS -->
+
+      <div class="role-buttons">
+
+        <button type="button"
+        onclick="selectRole('Student')">
+          Student
+        </button>
+
+        <button type="button"
+        onclick="selectRole('Faculty')">
+          Faculty
+        </button>
+
+        <button type="button"
+        onclick="selectRole('HOD')">
+          HOD
+        </button>
+
+        <button type="button"
+        onclick="selectRole('Warden')">
+          Warden
+        </button>
+
+        <button type="button" onclick="selectRole('Admin')">Admin Officer</button>
+        
+
+      </div>
+
+      <!-- LOGIN FORM -->
+
+      <form
+      id="loginForm"
+      method="POST"
+      action="/login">
+
+        <input type="hidden"
+        name="role"
+        id="role">
+
+        <!-- DYNAMIC INPUTS -->
+
+        <div id="dynamicFields">
+
+          <p class="select-text">
+            Select a role above
+          </p>
+
+        </div>
+
+        <button type="submit"
+        class="login-btn">
+
+          Login
+
+        </button>
+
+      </form>
+
+      <p id="selectedRole">
+        Selected Role : None
+      </p>
+
+    </div>
+
+  </div>
+
+  <script
+  src="{{ url_for('static', filename='script.js') }}">
+  </script>
+
+</body>
+</html>

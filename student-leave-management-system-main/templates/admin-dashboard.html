@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body style="background: linear-gradient(135deg, #1e3c72, #2a5298);">
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <div class="dashboard-title">Admin Dashboard</div>
+        <div class="user-info">
+            <div class="profile-avatar">{{ name[0].upper() }}</div>
+            <div class="user-details">
+                <div class="user-name">{{ name }}</div>
+                <div class="user-role">Administrative Officer</div>
+            </div>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <!-- PENDING GATE PASS APPROVALS -->
+    <div class="cards-section">
+        <div class="section-title">Gate Pass Requests Pending Admin Approval</div>
+
+        {% if pending_gates %}
+        <div style="display: grid; gap: 15px;">
+            {% for gate in pending_gates %}
+            <div class="request-card">
+                <div class="request-header">
+                    <div class="request-title">{{ gate['type'] }} Gate Pass #{{ gate['id'] }} - {{ gate['student_name'] }}</div>
+                    <span class="status-badge status-pending">{{ gate['status'] }}</span>
+                </div>
+                <div class="request-details">
+                    <p><strong>Roll Number:</strong> {{ gate['roll_number'] }}</p>
+                    <p><strong>Department:</strong> {{ gate['department'] }}</p>
+                    <p><strong>Year/Class:</strong> {{ gate['year_class'] }}</p>
+                    <p><strong>Out Time:</strong> {{ gate['out_time'] }} to {{ gate['return_time'] }}</p>
+                    <p><strong>Reason:</strong> {{ gate['reason'] }}</p>
+                    <p><strong>Parent Contact:</strong> {{ gate['parent_contact'] }}</p>
+                </div>
+                <div class="request-actions">
+                    <a href="/admin-approve/{{ gate['id'] }}" class="btn btn-approve">✓ Approve</a>
+                    <button type="button" onclick="rejectRequest({{ gate['id'] }}, 'gate', 'admin')" class="btn btn-reject">✗ Reject</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No Pending Gate Pass Requests</h3>
+            <p>All gate pass requests have been processed.</p>
+        </div>
+        {% endif %}
+    </div>
+
+
+
+    <!-- ALL REQUESTS SUMMARY -->
+    <div class="cards-section">
+        <div class="section-title">All Gate Pass Summary</div>
+
+        <div style="background: var(--white); padding: 30px; border-radius: 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+            <div style="text-align: center; padding: 20px; background: var(--light-bg); border-radius: 10px;">
+                <div style="font-size: 28px; font-weight: 700; color: var(--secondary-color);">{{ gates|length }}</div>
+                <div style="color: var(--text-light); margin-top: 5px;">Total Gate Passes</div>
+            </div>
+            <div style="text-align: center; padding: 20px; background: var(--light-bg); border-radius: 10px;">
+                <div style="font-size: 28px; font-weight: 700; color: var(--success-color);">{% set approved_gates = gates|selectattr('status', 'equalto', 'Approved')|list %}{{ approved_gates|length }}</div>
+                <div style="color: var(--text-light); margin-top: 5px;">Approved Gate Passes</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
